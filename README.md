@@ -47,7 +47,7 @@ Only use film and TV images you have the right to publish.
 | Slot | Source file in `source-photos/instagram/` |
 |---|---|
 | hero-16x9, og-1200x630 | traditional-c1-01 (portrait placed right, blurred copy behind) |
-| closeup-4x5 | traditional-c2-05 |
+| closeup-4x5 (About) | post-CVLaHs0oDx6 (black and white) |
 | portrait-expressive-4x5 | expressive-DE5G74VTqfo (2nd photo of post DE5G7_PzA1t) |
 | traditional-attire-4x5 | traditional-c1-02 |
 | western-attire-4x5 (caption "Contemporary") | contemporary-CRGyEWKAsC2 (photographer watermark: Sudharshan Jadhav) |

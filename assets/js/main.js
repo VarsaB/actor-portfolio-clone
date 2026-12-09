@@ -133,11 +133,18 @@
     let opener = null, ratio = 1.25, wentFullscreen = false;
 
     let cardView = false; // reels Instagram won't play outside Instagram open in the boxed pop-up
+    const head = reelModal.querySelector('.reel-modal__head');
     const sizeStage = () => {
-      if (!reelModal.open || cardView) return;
-      const cs = getComputedStyle(reelModal);
-      const availW = reelModal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const availH = reelModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (!reelModal.open) return;
+      let availW, availH;
+      if (cardView) { // boxed pop-up: as wide as the box, no taller than the screen
+        availW = Math.min(416, window.innerWidth - 32) - 2;
+        availH = window.innerHeight - 34 - head.offsetHeight;
+      } else {
+        const cs = getComputedStyle(reelModal);
+        availW = reelModal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        availH = reelModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      }
       const w = Math.floor(Math.min(availW, availH / ratio));
       const h = Math.floor(w * ratio);
       frame.style.width = w + 'px';

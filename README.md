@@ -87,7 +87,7 @@ such as `<p class="card__meta">2024</p>` under the title in that card.
 Showreel: put the 11-character YouTube ID in `data-youtube-id=""` of the featured video, delete the
 `disabled` attribute on its button and delete the `<p class="video__soon">` note.
 
-Domain: replace `YOUR-DOMAIN.com` (canonical, Open Graph, Twitter and JSON-LD).
+Domain: the site is live at https://asmammulla.vercel.app/ (used in canonical, Open Graph, Twitter and JSON-LD). If a custom domain is added, replace that address in `index.html`.
 
 ## Pre-launch checklist
 
@@ -95,6 +95,7 @@ Domain: replace `YOUR-DOMAIN.com` (canonical, Open Graph, Twitter and JSON-LD).
 - [ ] Showreel finalised and its YouTube ID added
 - [ ] Credits verified: film years and languages, character names, TV roles, theatre years and directors
 - [ ] Contact details confirmed (phone numbers, email, Instagram handle)
-- [ ] `YOUR-DOMAIN.com` replaced, OG image checked with a link-preview tool
+- [x] Live address set (asmammulla.vercel.app)
+- [ ] Link preview (OG image) checked with a link-preview tool
 - [ ] Lighthouse above 90 for Performance, Accessibility and SEO (run on the live URL)
 - [ ] Checked at 360px, 768px and 1440px, keyboard-only, and with reduced motion turned on

@@ -89,6 +89,22 @@ Showreel: put the 11-character YouTube ID in `data-youtube-id=""` of the feature
 
 Domain: the site is live at https://asmammulla.vercel.app/ (used in canonical, Open Graph, Twitter and JSON-LD). If a custom domain is added, replace that address in `index.html`.
 
+## Deploying
+
+The site is static: Vercel serves the repository as it is, with no build step. `vercel.json`
+sets caching and security headers, and `.vercelignore` keeps `source-photos/` and this README
+off the live site.
+
+Vercel deploys `main` to https://asmammulla.vercel.app/. The Vercel account is on the Hobby
+plan, which blocks automatic deploys of commits to a private repo by anyone other than the
+account owner. So changes from other contributors go through a pull request:
+
+1. Push the change to a branch and open a pull request into `main`.
+2. The account owner merges it on GitHub with **Create a merge commit**. The merge commit is
+   authored by the owner, so Vercel deploys it. A squash or rebase merge keeps the
+   contributor as author and stays blocked.
+3. If a deploy is still blocked, open it in Vercel → Deployments and click **Redeploy**.
+
 ## Pre-launch checklist
 
 - [ ] All photo placeholders replaced (5–8 personal photos plus stills)

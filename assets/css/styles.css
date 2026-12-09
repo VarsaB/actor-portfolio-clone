@@ -691,6 +691,39 @@ html.modal-open { overflow: hidden; }
 @media (min-width: 1024px) {
   .reel-modal { padding: 4.5rem 4rem 1.5rem; }
 }
+/* Reels Instagram won't play outside Instagram: the original boxed pop-up with the full embed */
+.reel-modal.reel-modal--card {
+  width: min(26rem, calc(100vw - 2 * var(--space-4)));
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3);
+}
+.reel-modal.reel-modal--card[open] { display: block; place-items: normal; }
+.reel-modal--card::backdrop {
+  background: color-mix(in srgb, var(--color-overlay) 85%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.reel-modal--card .reel-modal__head {
+  position: static;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.reel-modal--card .reel-modal__title { color: var(--color-text); }
+.reel-modal--card .reel-modal__close { width: var(--touch-target); height: var(--touch-target); }
+.reel-modal--card .reel-modal__frame {
+  width: auto !important;
+  height: min(44rem, calc(100dvh - 2 * var(--space-4) - var(--touch-target) - var(--space-4))) !important;
+  border-radius: 0;
+  background: var(--color-surface-raised);
+}
+.reel-modal--card .reel-modal__frame iframe { top: 0; height: 100% !important; }
 
 /* ---------- Casting ---------- */
 .casting {

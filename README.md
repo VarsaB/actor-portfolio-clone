@@ -105,6 +105,11 @@ arrows, swipe and the arrow keys move through all of them in page order. Full-si
 
 ## Zumba section
 
+Reels open in two ways. The 70 that Instagram lets play on other sites open full screen, cropped to the video
+(each card carries its video shape in `data-ratio`). The 60 that Instagram blocks outside Instagram (marked
+`data-embed="card"`) open in the boxed pop-up with Instagram's own embed and its "Watch on Instagram" button.
+Nothing is hosted here; if Instagram changes a reel's settings, move its `data-embed` mark accordingly.
+
 135 Zumba reels from Instagram @muullaasma.6 (Dec 2018 to Oct 2026), newest first, including 5 posted by partner
 studios (Slimpossible Powerzone Kolhapur, Glance Fitness Baner). They were selected by caption: zumba, झुंबा or a #zin tag.
 

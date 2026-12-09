@@ -132,8 +132,9 @@
     const EMBED_HEADER = 54;
     let opener = null, ratio = 1.25, wentFullscreen = false;
 
+    let cardView = false; // reels Instagram won't play outside Instagram open in the boxed pop-up
     const sizeStage = () => {
-      if (!reelModal.open) return;
+      if (!reelModal.open || cardView) return;
       const cs = getComputedStyle(reelModal);
       const availW = reelModal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const availH = reelModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
@@ -151,6 +152,8 @@
       e.preventDefault();
       opener = card;
       ratio = parseFloat(card.dataset.ratio) || 1.25;
+      cardView = card.dataset.embed === 'card';
+      reelModal.classList.toggle('reel-modal--card', cardView);
       const code = card.dataset.reel;
       heading.textContent = card.dataset.title || 'Zumba reel';
       const iframe = document.createElement('iframe');
@@ -165,7 +168,7 @@
       sizeStage();
       // Go truly full screen where the browser allows it (not on iPhone, where the dialog already fills the screen)
       wentFullscreen = false;
-      if (reelModal.requestFullscreen && !document.fullscreenElement) {
+      if (!cardView && reelModal.requestFullscreen && !document.fullscreenElement) {
         reelModal.requestFullscreen().then(() => { wentFullscreen = true; }).catch(() => {});
       }
     });
@@ -186,7 +189,11 @@
     });
     reelModal.querySelector('[data-reel-close]').addEventListener('click', () => reelModal.close());
     // A click on the black area around the video closes the player
-    reelModal.addEventListener('click', e => { if (e.target === reelModal) reelModal.close(); });
+    reelModal.addEventListener('click', e => {
+      if (!cardView) { if (e.target === reelModal) reelModal.close(); return; }
+      const r = reelModal.getBoundingClientRect(); // boxed pop-up: a click outside the box closes it
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) reelModal.close();
+    });
   }
 
   /* ---- Gallery: first 12 photos on tablet and up, then "Show all photos" ---- */

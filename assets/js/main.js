@@ -176,6 +176,63 @@
     });
   }
 
+  /* ---- Gallery viewer: click a photo to see it full size, full screen ---- */
+  const lightbox = document.getElementById('lightbox');
+  if (gallery && lightbox && typeof lightbox.showModal === 'function') {
+    const links = [...gallery.querySelectorAll('.gallery__link')];
+    const big = lightbox.querySelector('[data-lightbox-img]');
+    const caption = lightbox.querySelector('[data-lightbox-caption]');
+    const counter = lightbox.querySelector('[data-lightbox-count]');
+    let index = 0, opener = null;
+    const preload = i => { const im = new Image(); im.src = links[(i + links.length) % links.length].href; };
+    const show = i => {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      const thumb = link.querySelector('img');
+      big.width = Number(link.dataset.fullW) || thumb.width;
+      big.height = Number(link.dataset.fullH) || thumb.height;
+      big.src = link.href;
+      big.alt = thumb.alt;
+      caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+      counter.textContent = (index + 1) + ' / ' + links.length;
+      preload(index + 1); preload(index - 1);
+    };
+    gallery.addEventListener('click', e => {
+      const link = e.target.closest('.gallery__link');
+      if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      opener = link;
+      show(links.indexOf(link));
+      document.documentElement.classList.add('modal-open');
+      lightbox.showModal();
+    });
+    lightbox.querySelector('[data-lightbox-prev]').addEventListener('click', () => show(index - 1));
+    lightbox.querySelector('[data-lightbox-next]').addEventListener('click', () => show(index + 1));
+    lightbox.querySelector('[data-lightbox-close]').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    });
+    // A click on the dark area around the photo closes the viewer
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox__figure')) lightbox.close();
+    });
+    // Swipe left or right on touch screens
+    let touchX = null;
+    lightbox.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) show(dx < 0 ? index + 1 : index - 1);
+    });
+    lightbox.addEventListener('close', () => {
+      document.documentElement.classList.remove('modal-open');
+      big.removeAttribute('src');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  }
+
   /* ---- Section titles: keep each on one line, shrinking the type only as much as needed ---- */
   const titles = document.querySelectorAll('.section-title');
   const MIN_TITLE_PX = 22;

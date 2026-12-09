@@ -42,6 +42,14 @@ the sizes below and overwrite the placeholder files with the **same file names**
 `video-01-16x9-480.webp` and `video-02-16x9-480.webp` are the YouTube thumbnails of the two acting videos.
 Only use film and TV images you have the right to publish.
 
+### Gallery
+
+The Gallery (under At a Glance) holds every photo from every Instagram link supplied, plus every photo that was
+ever on the page, including ones later swapped out of a card or cover. **Never remove a photo:** when a card or
+cover photo changes, add the old one to the gallery. The 25 newer gallery images are in `assets/images/gallery/`
+(4:5, 480 and, where the source is large enough, 960 px). On tablet and desktop the first 12 show, then
+"Show all photos"; on phones the row scrolls sideways through all of them.
+
 ### Photos currently in use (from Instagram @muullaasma.6)
 
 | Slot | Source file in `source-photos/instagram/` |

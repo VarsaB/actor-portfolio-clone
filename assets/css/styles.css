@@ -43,9 +43,9 @@ main:focus { outline: none; }
 
 /* ---------- Section heading ---------- */
 .section-head {
-  max-width: var(--text-max);
   margin-bottom: var(--space-7);
 }
+.section-head .section-lead { max-width: var(--text-max); }
 /* Wider heading: title on one line and lead on two from tablet up */
 .section-head--wide { max-width: 60rem; }
 .section-head--wide .section-lead { max-width: 56rem; text-wrap: balance; }
@@ -83,6 +83,8 @@ main:focus { outline: none; }
   letter-spacing: var(--tracking-display);
   text-transform: var(--display-transform);
   text-wrap: balance;
+  /* Its width never pushes the layout wider; main.js shrinks the type to keep it on one line */
+  contain: inline-size;
 }
 .section-title em {
   font-style: var(--display-accent-style);
@@ -253,7 +255,16 @@ main:focus { outline: none; }
     padding: 0;
     overflow: visible;
   }
-  .photo-row > li:nth-child(3n+2) { margin-top: var(--layout-stagger); }
+}
+
+/* Gallery: 4 columns on desktop; on tablet and up the first 12 show until "Show all photos" */
+.reel-more.gallery-more { display: none; }
+@media (min-width: 640px) {
+  .photo-row[data-collapsed] > li:nth-child(n+13) { display: none; }
+  .photo-row[data-collapsed] + .reel-more.gallery-more { display: flex; }
+}
+@media (min-width: 1024px) {
+  .photo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ---------- Cards ---------- */
@@ -315,13 +326,8 @@ main:focus { outline: none; }
 }
 @media (min-width: 1024px) {
   .card-grid--tv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .films {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-9);
-    align-items: center;
-  }
-  .films .section-head { margin-bottom: 0; }
+  /* Heading across the top so the title stays large on one line; the two posters sit below */
+  .card-grid--films { max-width: 52rem; }
 }
 
 /* ---------- Theatre ---------- */
@@ -646,6 +652,8 @@ html.modal-open { overflow: hidden; }
   flex-direction: column;
   align-items: center;
 }
+.casting__inner > .section-head { align-self: stretch; }
+.section-head--center .section-lead { margin-inline: auto; }
 .casting__invite {
   max-width: var(--text-max);
   margin: var(--space-6) auto var(--space-6);

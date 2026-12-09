@@ -160,6 +160,44 @@
     });
   }
 
+  /* ---- Gallery: first 12 photos on tablet and up, then "Show all photos" ---- */
+  const gallery = document.querySelector('[data-gallery]');
+  const galleryBtn = document.querySelector('[data-gallery-more]');
+  if (gallery && galleryBtn && gallery.children.length > 12) {
+    gallery.setAttribute('data-collapsed', '');
+    const count = galleryBtn.querySelector('[data-gallery-count]');
+    if (count) count.textContent = '(' + (gallery.children.length - 12) + ' more)';
+    galleryBtn.addEventListener('click', () => {
+      gallery.removeAttribute('data-collapsed');
+      galleryBtn.setAttribute('aria-expanded', 'true');
+      const first = gallery.children[12];
+      first.tabIndex = -1;
+      first.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---- Section titles: keep each on one line, shrinking the type only as much as needed ---- */
+  const titles = document.querySelectorAll('.section-title');
+  const MIN_TITLE_PX = 22;
+  const fitTitles = () => titles.forEach(t => {
+    t.style.fontSize = '';
+    t.style.whiteSpace = 'nowrap';
+    const room = t.clientWidth, need = t.scrollWidth;
+    if (need <= room) return;
+    const size = parseFloat(getComputedStyle(t).fontSize) * room / need * 0.98;
+    if (size >= MIN_TITLE_PX) t.style.fontSize = size + 'px';
+    else t.style.whiteSpace = ''; // too long for this screen: let it wrap
+  });
+  let fitQueued = false;
+  const queueFit = () => {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(() => { fitQueued = false; fitTitles(); });
+  };
+  fitTitles();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
+  window.addEventListener('resize', queueFit);
+
   /* ---- Footer year ---- */
   const year = String(new Date().getFullYear());
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = year; });

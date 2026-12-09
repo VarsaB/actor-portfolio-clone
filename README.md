@@ -52,7 +52,16 @@ Only use film and TV images you have the right to publish.
 | traditional-attire-4x5 | traditional-c1-02 |
 | western-attire-4x5 (caption "Contemporary") | contemporary-CRGyEWKAsC2 (photographer watermark: Sudharshan Jadhav) |
 | full-length-2x3 | traditional-c1-03 |
-| showreel-16x9 | traditional-c1-04 (centred, blurred copy behind) |
+| look-glamour-4x5 | post-CJf7x8hgPLi |
+| look-tuljabhavani-4x5 | post-CH8e0zig2n2 (as Tuljabhavani in Dakkhancha Raja Jyotiba, 937 px source) |
+| look-party-4x5 | post-CJOrQW8AChX |
+| look-tuljabhavani-throne-4x5 | post-CIgEXBCgJhL-3 (3rd photo of the post; Instagram only has it at 469 px, so 480 px only) |
+| look-festive-4x5 | post-CJNKToGg6TD |
+| look-playful-4x5 | post-CJNJ29qgKuw |
+| showreel-16x9 | post-CJOrUsIAP2i (landscape photo, 960 and 1080 px) |
+
+Unused: post-CJeNZj9gP9b (on set as Tuljabhavani with a second person). Photographer watermarks
+(Ranjeet Photography, Sudharshan Jadhav) are left in place as credit.
 
 Shivayan card: character poster "Aasma as Zeenat" from Instagram post CKoO_I_gcjn
 (`source-photos/posters/shivayan-poster-CKoO_I_gcjn.jpg`, 930×1162), fitted whole into the 2:3 frame

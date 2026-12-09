@@ -36,7 +36,7 @@ the sizes below and overwrite the placeholder files with the **same file names**
 | western-attire-4x5 | 4:5 | 480, 960 | Looks |
 | film-bardovi-2x3, film-shivayan-2x3 | 2:3 | 400, 800 | Films |
 | tv-dakkhancha-raja-jyotiba-16x9, tv-premacha-game-16x9, tv-julta-julta-jultay-ki-16x9 | 16:9 | 640, 1280 | Television |
-| showreel-16x9 | 16:9 | 960, 1600 | Showreel cover |
+| showreel-16x9 | 16:9 | 960, 1080 | Showreel cover |
 | og-1200x630.jpg | 1.91:1 | 1200 (JPEG) | Social share preview |
 
 `video-01-16x9-480.webp` and `video-02-16x9-480.webp` are the YouTube thumbnails of the two acting videos.

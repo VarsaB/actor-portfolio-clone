@@ -1,0 +1,166 @@
+/* Menu, current-section highlight, header state, click-to-load YouTube, footer year.
+   Smooth scrolling is CSS (scroll-behavior), switched off for reduced motion. */
+(() => {
+  const root = document.documentElement;
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const nav = document.getElementById('site-nav');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const outside = [document.getElementById('main'), document.querySelector('.site-footer')];
+
+  /* ---- Mobile menu (full-screen panel) ---- */
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+  function setMenu(open, returnFocus = true) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('[data-menu-label]').textContent = open ? 'Close' : 'Menu';
+    nav.toggleAttribute('data-open', open);
+    root.classList.toggle('menu-open', open);
+    outside.forEach(el => { if (el) el.inert = open; });
+    if (open) {
+      const first = nav.querySelector('a');
+      if (first) first.focus();
+    } else if (returnFocus) {
+      toggle.focus();
+    }
+  }
+
+  toggle.addEventListener('click', () => setMenu(!isOpen()));
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a') && isOpen()) setMenu(false, false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) setMenu(false);
+  });
+  desktop.addEventListener('change', e => {
+    if (e.matches && isOpen()) setMenu(false, false);
+  });
+
+  /* ---- Solid header after scrolling past the top ---- */
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---- Highlight the nav link of the section in the middle of the viewport ---- */
+  const links = new Map();
+  nav.querySelectorAll('a[href^="#"]').forEach(a => links.set(a.hash.slice(1), a));
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const key = entry.target.dataset.nav || entry.target.id;
+        links.forEach((a, id) => {
+          if (id === key) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
+  }
+
+  /* ---- Lite YouTube: show a thumbnail; play inside the page only when asked ---- */
+  const validId = id => /^[\w-]{11}$/.test(id);
+  // YouTube refuses to play embeds on a page opened as a local file (Error 153: no referrer)
+  const isLocalFile = location.protocol === 'file:';
+
+  function playInline(box) {
+    if (!box || box.dataset.loaded) return;
+    const id = (box.dataset.youtubeId || '').trim();
+    if (!validId(id)) return;
+    box.dataset.loaded = 'true';
+
+    if (isLocalFile) {
+      const note = document.createElement('p');
+      note.className = 'video__notice';
+      note.textContent = 'Videos play here once the site is online. YouTube blocks playback when the page is opened as a local file.';
+      box.replaceChildren(note);
+      return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    iframe.title = box.dataset.title || 'YouTube video player';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(iframe);
+    iframe.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('[data-youtube-id]').forEach(box => {
+    const button = box.querySelector('.video__play');
+    if (!button) return;
+    const ok = validId((box.dataset.youtubeId || '').trim());
+    button.disabled = !ok;
+    if (ok) button.addEventListener('click', () => playInline(box));
+  });
+
+  // "Play video" buttons and links elsewhere on the page (e.g. Contact) play the matching card;
+  // links keep their href, so the page scrolls to the video while it starts.
+  document.querySelectorAll('[data-play]').forEach(trigger => {
+    trigger.addEventListener('click', () => playInline(document.getElementById(trigger.dataset.play)));
+  });
+
+  /* ---- Zumba reels: "Show more" paging ---- */
+  const reelGrid = document.querySelector('[data-reel-grid]');
+  const moreBtn = document.querySelector('[data-reel-more]');
+  if (reelGrid && moreBtn) {
+    const pageSize = Number(reelGrid.dataset.page) || 12;
+    const hiddenItems = () => reelGrid.querySelectorAll(':scope > li[hidden]');
+    const updateMore = () => {
+      const left = hiddenItems().length;
+      moreBtn.parentElement.hidden = left === 0;
+      const count = moreBtn.querySelector('[data-reel-remaining]');
+      if (count) count.textContent = `(${left} more)`;
+    };
+    moreBtn.addEventListener('click', () => {
+      const next = [...hiddenItems()].slice(0, pageSize);
+      next.forEach(li => { li.hidden = false; });
+      if (next[0]) next[0].querySelector('a').focus({ preventScroll: true });
+      updateMore();
+    });
+    updateMore();
+  }
+
+  /* ---- Zumba reels: play Instagram's embed in a dialog over the page ---- */
+  const reelModal = document.getElementById('reel-modal');
+  if (reelGrid && reelModal && typeof reelModal.showModal === 'function') {
+    const frame = reelModal.querySelector('[data-reel-frame]');
+    const heading = reelModal.querySelector('[data-reel-modal-title]');
+    let opener = null;
+
+    reelGrid.addEventListener('click', e => {
+      const card = e.target.closest('[data-reel]');
+      if (!card || e.ctrlKey || e.metaKey || e.shiftKey) return; // let modified clicks open Instagram
+      e.preventDefault();
+      opener = card;
+      const code = card.dataset.reel;
+      heading.textContent = card.dataset.title || 'Zumba reel';
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/`;
+      iframe.title = `Instagram reel: ${card.dataset.title || code}`;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+      root.classList.add('modal-open');
+      reelModal.showModal();
+    });
+
+    reelModal.addEventListener('close', () => {
+      frame.replaceChildren(); // stops playback
+      root.classList.remove('modal-open');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    reelModal.querySelector('[data-reel-close]').addEventListener('click', () => reelModal.close());
+    // Click on the backdrop (outside the dialog box) closes it
+    reelModal.addEventListener('click', e => {
+      const r = reelModal.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) reelModal.close();
+    });
+  }
+
+  /* ---- Footer year ---- */
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = year; });
+})();

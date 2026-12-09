@@ -1,0 +1,100 @@
+# Asma Makabul Mulla — Actor Portfolio
+
+A single-page casting portfolio: plain HTML, CSS and a small script. No build step, no framework.
+
+Open `index.html` in a browser to look at it. To test the YouTube players, serve the folder over HTTP
+(for example `npx serve .`), because YouTube embeds may refuse to play from a `file://` page.
+
+## Files
+
+```
+index.html               page + inline critical CSS (header, nav, buttons, hero) + JSON-LD
+assets/css/tokens.css    design tokens: colours, fonts, type scale, spacing, radius, shadows, motion, 4 themes
+assets/css/styles.css    all other components; references tokens only
+assets/js/main.js        mobile menu, current-section highlight, click-to-load YouTube, footer year
+assets/images/           WebP placeholders (one file per width) + favicon.svg + og-1200x630.jpg
+```
+
+## Switching theme
+
+Change `data-theme` on the `<html>` tag: `cinematic` (default), `editorial`, `minimal` or `indie`.
+To make a new theme, copy one `[data-theme="…"]` block in `tokens.css` and change the values.
+Also update `<meta name="theme-color">` in `index.html` to the new background colour.
+
+## Replacing photos
+
+Every photo slot is marked `<!-- PHOTO SLOT: name -->` in `index.html`. Export each photo as WebP at
+the sizes below and overwrite the placeholder files with the **same file names**.
+
+| Slot | Ratio | Files (width in px) | Used in |
+|---|---|---|---|
+| hero-16x9 | 16:9 | 800, 1280, 1920 | Hero (keep the face in the right third) |
+| closeup-4x5 | 4:5 | 480, 960 | About |
+| full-length-2x3 | 2:3 | 480, 960 | At a Glance |
+| portrait-expressive-4x5 | 4:5 | 480, 960 | Looks |
+| traditional-attire-4x5 | 4:5 | 480, 960 | Looks |
+| western-attire-4x5 | 4:5 | 480, 960 | Looks |
+| film-bardovi-2x3, film-shivayan-2x3 | 2:3 | 400, 800 | Films |
+| tv-dakkhancha-raja-jyotiba-16x9, tv-premacha-game-16x9, tv-julta-julta-jultay-ki-16x9 | 16:9 | 640, 1280 | Television |
+| showreel-16x9 | 16:9 | 960, 1600 | Showreel cover |
+| og-1200x630.jpg | 1.91:1 | 1200 (JPEG) | Social share preview |
+
+`video-01-16x9-480.webp` and `video-02-16x9-480.webp` are the YouTube thumbnails of the two acting videos.
+Only use film and TV images you have the right to publish.
+
+### Photos currently in use (from Instagram @muullaasma.6)
+
+| Slot | Source file in `source-photos/instagram/` |
+|---|---|
+| hero-16x9, og-1200x630 | traditional-c1-01 (portrait placed right, blurred copy behind) |
+| closeup-4x5 | traditional-c2-05 |
+| portrait-expressive-4x5 | traditional-c2-02 |
+| traditional-attire-4x5 | traditional-c1-02 |
+| western-attire-4x5 | western-t7 |
+| full-length-2x3 | traditional-c1-03 |
+| showreel-16x9 | traditional-c1-04 (centred, blurred copy behind) |
+
+Shivayan card: official poster (`source-photos/posters/shivayan-poster.png`, 387×516), fitted whole
+into the 2:3 frame over a blurred copy, 400 px only. With a larger poster, export 400 and 800 px versions
+and restore the srcset.
+
+Bardovi card: film still (`source-photos/posters/bardovi-still.png`, 663×632), cropped to 2:3, 400 px only.
+
+TV cards: official show artwork found online, originals in `source-photos/tv/` (Dakkhancha Raja Jyotiba 1920×1080 via IMDb, Premacha Game Same To Same 1920×1080 via JioHotstar, Julta Julta Jultay Ki 720×405 via IMDb, 640 px only). This artwork belongs to the channels and production houses; replace it with stills of Asma from the shows if they object or if you can get them.
+
+`source-photos/` holds the full-size originals (22 photos from two Instagram posts) for recropping.
+It is not linked from the page; leave it out when uploading the site.
+Instagram serves these at 1066–1080 px wide, so the 960 px close-up is upscaled slightly from 799 px.
+Ask Asma for the photographer's originals for sharper images, and confirm the photographer is happy
+for them to be used (and whether they want a credit).
+
+## Zumba section
+
+135 Zumba reels from Instagram @muullaasma.6 (Dec 2018 to Oct 2026), newest first, including 5 posted by partner
+studios (Slimpossible Powerzone Kolhapur, Glance Fitness Baner). They were selected by caption: zumba, झुंबा or a #zin tag.
+
+- The list with codes, dates and titles is in `source-photos/zumba-reels.json`; covers are `assets/images/zumba/zumba-<code>.webp` (360×450).
+- Titles come from the first line of each caption, with emoji and hashtags removed.
+- 12 reels show at first; "Show more reels" reveals 12 at a time. Hidden covers are not downloaded until shown.
+- Clicking a reel plays it in a pop-up using Instagram's own embed, so visitors stay on the site.
+- To add a reel: copy an `<li>` in the Zumba section, change the reel code (in `href`, `data-reel` and the image name) and the title, then add its cover.
+
+## Adding details later
+
+The page shows only confirmed details. To add a year, character name or director later, add a line
+such as `<p class="card__meta">2024</p>` under the title in that card.
+
+Showreel: put the 11-character YouTube ID in `data-youtube-id=""` of the featured video, delete the
+`disabled` attribute on its button and delete the `<p class="video__soon">` note.
+
+Domain: replace `YOUR-DOMAIN.com` (canonical, Open Graph, Twitter and JSON-LD).
+
+## Pre-launch checklist
+
+- [ ] All photo placeholders replaced (5–8 personal photos plus stills)
+- [ ] Showreel finalised and its YouTube ID added
+- [ ] Credits verified: film years and languages, character names, TV roles, theatre years and directors
+- [ ] Contact details confirmed (phone numbers, email, Instagram handle)
+- [ ] `YOUR-DOMAIN.com` replaced, OG image checked with a link-preview tool
+- [ ] Lighthouse above 90 for Performance, Accessibility and SEO (run on the live URL)
+- [ ] Checked at 360px, 768px and 1440px, keyboard-only, and with reduced motion turned on

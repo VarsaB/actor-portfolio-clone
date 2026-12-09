@@ -58,7 +58,7 @@ Only use film and TV images you have the right to publish.
 | look-tuljabhavani-throne-4x5 | post-CIgEXBCgJhL-3 (3rd photo of the post; Instagram only has it at 469 px, so 480 px only) |
 | look-festive-4x5 | post-CJNKToGg6TD |
 | look-playful-4x5 | post-CJNJ29qgKuw |
-| showreel-16x9 | post-CH8e0zig2n2 (as Tuljabhavani, cropped to 16:9, 960 and 1080 px) |
+| showreel-16x9 | traditional-c2-01 (with sparklers, cropped to 16:9, 960 and 1080 px) |
 
 Unused: post-CJeNZj9gP9b (on set as Tuljabhavani with a second person). Photographer watermarks
 (Ranjeet Photography, Sudharshan Jadhav) are left in place as credit.

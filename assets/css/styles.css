@@ -331,7 +331,7 @@ main:focus { outline: none; }
 }
 
 /* ---------- Projects (television clips) ---------- */
-#films { border-top: 1px solid var(--color-border-subtle); }
+#films, #zumba { border-top: 1px solid var(--color-border-subtle); }
 .project-card__media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -696,9 +696,15 @@ html.modal-open { overflow: hidden; }
 .casting__inner > .section-head { align-self: stretch; width: 100%; margin-inline: 0; }
 .section-head--center .section-lead { margin-inline: auto; }
 .casting__invite {
-  max-width: var(--text-max);
+  max-width: none;
   margin: var(--space-6) auto var(--space-6);
   color: var(--color-text-muted);
+}
+
+/* Casting: each sentence on one line where the screen is wide enough */
+.casting .section-lead { max-width: none; }
+@media (min-width: 1200px) {
+  .casting .section-lead, .casting__invite { white-space: nowrap; }
 }
 
 /* ---------- Contact ---------- */

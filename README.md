@@ -36,7 +36,6 @@ the sizes below and overwrite the placeholder files with the **same file names**
 | western-attire-4x5 | 4:5 | 480, 960 | Looks |
 | film-bardovi-2x3, film-shivayan-2x3 | 2:3 | 400, 800 | Films |
 | tv-dakkhancha-raja-jyotiba-16x9, tv-premacha-game-16x9, tv-julta-julta-jultay-ki-16x9 | 16:9 | 640, 1280 | Television |
-| showreel-16x9 | 16:9 | 960, 1080 | Showreel cover |
 | og-1200x630.jpg | 1.91:1 | 1200 (JPEG) | Social share preview |
 
 `video-01-16x9-480.webp` and `video-02-16x9-480.webp` are the YouTube thumbnails of the two acting videos.
@@ -67,7 +66,7 @@ both Shivayan posters and the two striped-shirt photos were removed on request).
 | look-tuljabhavani-throne-4x5 | post-CIgEXBCgJhL-3 (3rd photo of the post; Instagram only has it at 469 px, so 480 px only) |
 | look-festive-4x5 | post-CJNKToGg6TD |
 | look-playful-4x5 | post-CJNJ29qgKuw |
-| showreel-16x9 | traditional-c2-01 (with sparklers, cropped to 16:9, 960 and 1080 px) |
+| gallery/sparklers (was the showreel cover) | traditional-c2-01 |
 
 Unused: post-CJeNZj9gP9b (on set as Tuljabhavani with a second person). Photographer watermarks
 (Ranjeet Photography, Sudharshan Jadhav) are left in place as credit.
@@ -76,9 +75,7 @@ Shivayan card: character poster "Aasma as Zeenat" from Instagram post CKoO_I_gcj
 (`source-photos/posters/shivayan-poster-CKoO_I_gcjn.jpg`, 930×1162), fitted whole into the 2:3 frame
 over a blurred copy, 400 and 800 px. The earlier poster is kept as `shivayan-poster.png`.
 
-Bardovi card: Asma at the Bardovi premiere beside the film poster, photo 7 of Instagram post C-H7oXYuttO
-(`source-photos/posters/bardovi-premiere-C-H7oXYuttO-7.jpg`, 1440×1799), cropped to 2:3, 400 and 800 px.
-The earlier film still is kept as `bardovi-still.png`.
+Bardovi card: the film still (`source-photos/posters/bardovi-still.png`, 663×632), cropped to 2:3, 400 px only.
 
 TV cards: Dakkhancha Raja Jyotiba uses a still of Asma from the show, taken from her Instagram clip CMRNgthAs93
 (`source-photos/tv/dakkhancha-still-CMRNgthAs93.jpg`, 640×640, cropped to 16:9, 640 px only). Julta Julta Jultay Ki uses a frame of Asma (0:23) from her episode clip, Instagram BypPOqUATEL
@@ -122,8 +119,8 @@ studios (Slimpossible Powerzone Kolhapur, Glance Fitness Baner). They were selec
 The page shows only confirmed details. To add a year, character name or director later, add a line
 such as `<p class="card__meta">2024</p>` under the title in that card.
 
-Showreel: put the 11-character YouTube ID in `data-youtube-id=""` of the featured video, delete the
-`disabled` attribute on its button and delete the `<p class="video__soon">` note.
+Showreel: holds Acting Video 01 and 02 (stage performances). Audition Tapes (`#auditions`) holds Audition 01–05 from her YouTube channel.
+To add a video, copy a card in either section and change `data-youtube-id`, the `id`, the title and the thumbnail.
 
 Domain: the site is live at https://asmammulla.vercel.app/ (used in canonical, Open Graph, Twitter and JSON-LD). If a custom domain is added, replace that address in `index.html`.
 

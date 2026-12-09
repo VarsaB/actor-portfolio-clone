@@ -233,18 +233,22 @@
     });
   }
 
-  /* ---- Section titles: keep each on one line, shrinking the type only as much as needed ---- */
-  const titles = document.querySelectorAll('.section-title');
-  const MIN_TITLE_PX = 22;
-  const fitTitles = () => titles.forEach(t => {
-    t.style.fontSize = '';
-    t.style.whiteSpace = 'nowrap';
-    const room = t.clientWidth, need = t.scrollWidth;
-    if (need <= room) return;
-    const size = parseFloat(getComputedStyle(t).fontSize) * room / need * 0.98;
-    if (size >= MIN_TITLE_PX) t.style.fontSize = size + 'px';
-    else t.style.whiteSpace = ''; // too long for this screen: let it wrap
-  });
+  /* ---- Section titles: one size for all of them, each on one line from tablet up.
+     The size is the largest at which every title fits its column; phones keep the
+     standard size and let long titles wrap. ---- */
+  const titles = [...document.querySelectorAll('.section-title')];
+  const fitTitles = () => {
+    titles.forEach(t => { t.style.fontSize = ''; t.style.whiteSpace = ''; });
+    if (window.innerWidth < 768) return;
+    let size = Infinity;
+    titles.forEach(t => {
+      t.style.whiteSpace = 'nowrap';
+      const base = parseFloat(getComputedStyle(t).fontSize);
+      const room = t.clientWidth, need = t.scrollWidth;
+      size = Math.min(size, need > room ? base * room / need * 0.98 : base);
+    });
+    titles.forEach(t => { t.style.fontSize = size + 'px'; });
+  };
   let fitQueued = false;
   const queueFit = () => {
     if (fitQueued) return;

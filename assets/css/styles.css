@@ -652,7 +652,7 @@ html.modal-open { overflow: hidden; }
   flex-direction: column;
   align-items: center;
 }
-.casting__inner > .section-head { align-self: stretch; }
+.casting__inner > .section-head { align-self: stretch; width: 100%; margin-inline: 0; }
 .section-head--center .section-lead { margin-inline: auto; }
 .casting__invite {
   max-width: var(--text-max);
@@ -786,27 +786,16 @@ html.modal-open { overflow: hidden; }
 }
 .contact-item:hover .contact-item__cta svg { transform: translateX(4px); }
 
-.contact-item__link--sm {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 0.3em;
-}
 @media (min-width: 768px) {
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 }
 @media (min-width: 1024px) {
-  .contact-item__link:not(.contact-item__link--sm) { font-size: clamp(1.75rem, 1.2rem + 1vw, 2.25rem); }
-  .contact-item__label { font-size: var(--text-sm); }
-  .contact-item__hint, .contact-item__cta, .contact-item__link--sm { font-size: var(--text-base); }
 }
 /* All four cards in one row */
 @media (min-width: 1200px) {
   .contact-grid { grid-template-columns: repeat(4, auto); gap: var(--space-4); }
   .contact-item { padding: var(--space-6) var(--space-5) var(--space-5); }
-  .contact-item__link:not(.contact-item__link--sm) { font-size: clamp(1.5rem, 0.55rem + 1.3vw, 1.85rem); white-space: nowrap; }
+  .contact-item__link { white-space: nowrap; }
 }
 
 /* ---------- Gallery viewer (full-size photo) ---------- */

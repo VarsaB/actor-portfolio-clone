@@ -51,7 +51,7 @@ Only use film and TV images you have the right to publish.
 | portrait-expressive-4x5 | expressive-DE5G74VTqfo (2nd photo of post DE5G7_PzA1t) |
 | traditional-attire-4x5 | traditional-c1-02 |
 | western-attire-4x5 (caption "Contemporary") | contemporary-CRGyEWKAsC2 (photographer watermark: Sudharshan Jadhav) |
-| full-length-2x3 (At a Glance) | western-t9 |
+| full-length-2x3 (At a Glance) | post-CRJ1RQzASMp (photographer watermark: Sudharshan Jadhav) |
 | look-glamour-4x5 | post-CJf7x8hgPLi |
 | look-tuljabhavani-4x5 | post-CH8e0zig2n2 (as Tuljabhavani in Dakkhancha Raja Jyotiba, 937 px source) |
 | look-party-4x5 | post-CJOrQW8AChX |

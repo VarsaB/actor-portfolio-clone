@@ -48,19 +48,21 @@ Only use film and TV images you have the right to publish.
 |---|---|
 | hero-16x9, og-1200x630 | traditional-c1-01 (portrait placed right, blurred copy behind) |
 | closeup-4x5 | traditional-c2-05 |
-| portrait-expressive-4x5 | traditional-c2-02 |
+| portrait-expressive-4x5 | expressive-DE5G74VTqfo (2nd photo of post DE5G7_PzA1t) |
 | traditional-attire-4x5 | traditional-c1-02 |
-| western-attire-4x5 | western-t7 |
+| western-attire-4x5 (caption "Contemporary") | contemporary-CRGyEWKAsC2 (photographer watermark: Sudharshan Jadhav) |
 | full-length-2x3 | traditional-c1-03 |
 | showreel-16x9 | traditional-c1-04 (centred, blurred copy behind) |
 
-Shivayan card: official poster (`source-photos/posters/shivayan-poster.png`, 387×516), fitted whole
-into the 2:3 frame over a blurred copy, 400 px only. With a larger poster, export 400 and 800 px versions
-and restore the srcset.
+Shivayan card: character poster "Aasma as Zeenat" from Instagram post CKoO_I_gcjn
+(`source-photos/posters/shivayan-poster-CKoO_I_gcjn.jpg`, 930×1162), fitted whole into the 2:3 frame
+over a blurred copy, 400 and 800 px. The earlier poster is kept as `shivayan-poster.png`.
 
 Bardovi card: film still (`source-photos/posters/bardovi-still.png`, 663×632), cropped to 2:3, 400 px only.
 
-TV cards: official show artwork found online, originals in `source-photos/tv/` (Dakkhancha Raja Jyotiba 1920×1080 via IMDb, Premacha Game Same To Same 1920×1080 via JioHotstar, Julta Julta Jultay Ki 720×405 via IMDb, 640 px only). This artwork belongs to the channels and production houses; replace it with stills of Asma from the shows if they object or if you can get them.
+TV cards: Dakkhancha Raja Jyotiba uses a still of Asma from the show, taken from her Instagram clip CMRNgthAs93
+(`source-photos/tv/dakkhancha-still-CMRNgthAs93.jpg`, 640×640, cropped to 16:9, 640 px only). The other two use
+official show artwork found online, originals in `source-photos/tv/` (Premacha Game Same To Same 1920×1080 via JioHotstar, Julta Julta Jultay Ki 720×405 via IMDb, 640 px only). This artwork belongs to the channels and production houses; replace it with stills of Asma from the shows if they object or if you can get them.
 
 `source-photos/` holds the full-size originals (22 photos from two Instagram posts) for recropping.
 It is not linked from the page; leave it out when uploading the site.

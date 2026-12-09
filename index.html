@@ -119,7 +119,7 @@
     .badge{display:inline-flex;align-items:center;gap:var(--space-3);margin-top:var(--hero-gap-sm);padding:var(--space-2) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:var(--weight-strong);background:color-mix(in srgb,var(--color-bg) 60%,transparent)}
     .badge__dot{width:8px;height:8px;border-radius:50%;background:var(--color-accent)}
     .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);margin-top:var(--hero-gap-md)}
-    .hero__facts{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-top:var(--hero-gap-lg);padding-top:var(--hero-gap-sm);border-top:1px solid var(--color-border-subtle);list-style:none;padding-left:0;font-size:var(--text-sm);color:var(--color-text-muted)}
+    .hero__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-6);margin-top:var(--hero-gap-lg);padding-top:var(--hero-gap-sm);border-top:1px solid var(--color-border-subtle)}.hero__bottom .badge{margin-top:0}@media (min-width:640px){.hero__bottom .badge{margin-left:auto}}.hero__facts{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin:0;list-style:none;padding-left:0;font-size:var(--text-sm);color:var(--color-text-muted)}
     .hero__facts strong{color:var(--color-text);font-weight:var(--weight-strong)}
     @media (max-width:479.98px){.hero__actions .btn--primary,.hero__actions .btn--secondary{flex:1 1 100%}}
     /* Phones: the facts strip repeats "At a Glance", so it is dropped to keep the hero within one screen */
@@ -221,22 +221,20 @@
           </p>
           <h1 id="hero-name" class="hero__name">Asma <span>Makabul Mulla</span></h1>
           <p class="hero__intro">An actor with over five years of experience across theatre, television, and Marathi and Hindi cinema, passionate about storytelling, diverse characters and bringing authenticity and emotion to every performance.</p>
-          <p class="badge"><span class="badge__dot" aria-hidden="true"></span>Available for Film &amp; OTT Projects</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#films">Explore My Work</a>
-            <a class="btn btn--secondary" href="#showreel">
-              <svg viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0l12 7-12 7z"/></svg>
-              Watch My Showreel
-            </a>
             <a class="btn btn--text" href="#contact">Get in Touch</a>
           </div>
         </div>
 
-        <ul class="hero__facts" role="list">
-          <li><strong>Based in</strong> Pune &amp; Kolhapur</li>
-          <li><strong>Languages</strong> Marathi · Hindi · English</li>
-          <li><strong>Experience</strong> 5+ years, stage &amp; screen</li>
-        </ul>
+        <div class="hero__bottom">
+          <ul class="hero__facts" role="list">
+            <li><strong>Based in</strong> Pune &amp; Kolhapur</li>
+            <li><strong>Languages</strong> Marathi · Hindi · English</li>
+            <li><strong>Experience</strong> 5+ years, stage &amp; screen</li>
+          </ul>
+          <p class="badge"><span class="badge__dot" aria-hidden="true"></span>Available for Film &amp; OTT Projects</p>
+        </div>
       </div>
     </section>
 

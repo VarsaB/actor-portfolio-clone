@@ -51,7 +51,7 @@ Only use film and TV images you have the right to publish.
 | portrait-expressive-4x5 | expressive-DE5G74VTqfo (2nd photo of post DE5G7_PzA1t) |
 | traditional-attire-4x5 | traditional-c1-02 |
 | western-attire-4x5 (caption "Contemporary") | contemporary-CRGyEWKAsC2 (photographer watermark: Sudharshan Jadhav) |
-| full-length-2x3 | traditional-c1-03 |
+| full-length-2x3 (At a Glance) | western-t9 |
 | look-glamour-4x5 | post-CJf7x8hgPLi |
 | look-tuljabhavani-4x5 | post-CH8e0zig2n2 (as Tuljabhavani in Dakkhancha Raja Jyotiba, 937 px source) |
 | look-party-4x5 | post-CJOrQW8AChX |
@@ -70,8 +70,9 @@ over a blurred copy, 400 and 800 px. The earlier poster is kept as `shivayan-pos
 Bardovi card: film still (`source-photos/posters/bardovi-still.png`, 663×632), cropped to 2:3, 400 px only.
 
 TV cards: Dakkhancha Raja Jyotiba uses a still of Asma from the show, taken from her Instagram clip CMRNgthAs93
-(`source-photos/tv/dakkhancha-still-CMRNgthAs93.jpg`, 640×640, cropped to 16:9, 640 px only). The other two use
-official show artwork found online, originals in `source-photos/tv/` (Premacha Game Same To Same 1920×1080 via JioHotstar, Julta Julta Jultay Ki 720×405 via IMDb, 640 px only). This artwork belongs to the channels and production houses; replace it with stills of Asma from the shows if they object or if you can get them.
+(`source-photos/tv/dakkhancha-still-CMRNgthAs93.jpg`, 640×640, cropped to 16:9, 640 px only). Julta Julta Jultay Ki uses a frame of Asma (0:23) from her episode clip, Instagram BypPOqUATEL
+(`source-photos/tv/julta-still-BypPOqUATEL-0m23s.png`, 640 px only). Premacha Game Same To Same uses
+official show artwork found online (1920×1080 via JioHotstar), original in `source-photos/tv/`. This artwork belongs to the channels and production houses; replace it with stills of Asma from the shows if they object or if you can get them.
 
 `source-photos/` holds the full-size originals (22 photos from two Instagram posts) for recropping.
 It is not linked from the page; leave it out when uploading the site.

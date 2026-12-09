@@ -91,6 +91,21 @@ Instagram serves these at 1066–1080 px wide, so the 960 px close-up is upscale
 Ask Asma for the photographer's originals for sharper images, and confirm the photographer is happy
 for them to be used (and whether they want a credit).
 
+## Projects section
+
+Eight television clips (after the Gallery), from `source-photos/tv/Projects.zip`, saved as `assets/videos/projects/*.mp4`
+with a cover frame of Asma (`.webp`) for each. Shows were identified from her Instagram captions: Julta Julta Jultay Ki
+(episode 259, first TV appearance), Premacha Game Same To Same (a scene, and Maha Ravivar episode 39) and Dakkhancha
+Raja Jyotiba (five scenes as Devi Tuljabhavani). The videos play in the page; starting one pauses any other.
+To add a clip: put the MP4 and a cover image in `assets/videos/projects/` and copy one `<li>` in the Projects section.
+
+## Photo viewer
+
+Every photo on the page (About, At a Glance, film and TV cards, Gallery) opens full size in a full-screen viewer;
+arrows, swipe and the arrow keys move through all of them in page order. Full-size files are in
+`assets/images/gallery/full/`. To make a new photo open in the viewer, wrap its `<img>` in
+`<a class="gallery__link" href="(full image)" data-full-w="…" data-full-h="…" data-caption="…">`.
+
 ## Zumba section
 
 135 Zumba reels from Instagram @muullaasma.6 (Dec 2018 to Oct 2026), newest first, including 5 posted by partner

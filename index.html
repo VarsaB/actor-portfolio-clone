@@ -115,8 +115,7 @@
     .hero__label [aria-hidden]{opacity:.6}
     .hero__name{margin-top:var(--hero-gap-sm);font-family:var(--font-display);font-size:clamp(var(--hero-display-min),var(--hero-display-cap),var(--text-display));font-weight:var(--weight-display);line-height:var(--leading-tight);letter-spacing:var(--tracking-display);text-transform:var(--display-transform)}
     .hero__name span{display:block;font-style:var(--display-accent-style);color:var(--color-accent)}
-    .hero__tagline{margin-top:var(--hero-gap-sm);font-family:var(--font-display);font-size:var(--text-xl);font-style:var(--display-accent-style);line-height:var(--leading-snug)}
-    .hero__intro{margin-top:var(--hero-gap-xs);max-width:36rem;font-size:var(--text-base);line-height:var(--hero-intro-leading);color:var(--color-text)}
+    .hero__intro{margin-top:var(--hero-gap-sm);max-width:36rem;font-size:var(--text-base);line-height:var(--hero-intro-leading);color:var(--color-text)}
     .badge{display:inline-flex;align-items:center;gap:var(--space-3);margin-top:var(--hero-gap-sm);padding:var(--space-2) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:var(--weight-strong);background:color-mix(in srgb,var(--color-bg) 60%,transparent)}
     .badge__dot{width:8px;height:8px;border-radius:50%;background:var(--color-accent)}
     .hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);margin-top:var(--hero-gap-md)}
@@ -125,7 +124,7 @@
     @media (max-width:479.98px){.hero__actions .btn--primary,.hero__actions .btn--secondary{flex:1 1 100%}}
     /* Phones: the facts strip repeats "At a Glance", so it is dropped to keep the hero within one screen */
     @media (max-width:639.98px){.hero__facts{display:none}}
-    @media (min-width:640px){.hero__intro{font-size:clamp(1.05rem,1rem + 0.2vw,1.15rem)}}
+    
     @media (min-width:1024px){
       .hero__media::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--color-overlay) 70%,transparent) 0,transparent 20%),linear-gradient(to right,var(--color-overlay) 0,color-mix(in srgb,var(--color-overlay) 90%,transparent) 32%,color-mix(in srgb,var(--color-overlay) 20%,transparent) 68%,transparent 100%),linear-gradient(to top,var(--color-overlay) 0,transparent 30%)}
     }
@@ -186,6 +185,7 @@
         <ul role="list">
           <li><a class="nav-link" href="#home">Home</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
           <li><a class="nav-link" href="#films">Films</a></li>
           <li><a class="nav-link" href="#television">Television</a></li>
           <li><a class="nav-link" href="#theatre">Theatre</a></li>
@@ -220,7 +220,6 @@
             <span>Theatre</span>
           </p>
           <h1 id="hero-name" class="hero__name">Asma <span>Makabul Mulla</span></h1>
-          <p class="hero__tagline">Every character has a story. I bring it to life.</p>
           <p class="hero__intro">An actor with over five years of experience across theatre, television, and Marathi and Hindi cinema, passionate about storytelling, diverse characters and bringing authenticity and emotion to every performance.</p>
           <p class="badge"><span class="badge__dot" aria-hidden="true"></span>Available for Film &amp; OTT Projects</p>
           <div class="hero__actions">
@@ -246,11 +245,13 @@
       <div class="container about">
         <figure class="about__media framed">
           <!-- PHOTO SLOT: closeup-4x5 (960×1200) -->
-          <img src="assets/images/closeup-4x5-960.webp"
-               srcset="assets/images/closeup-4x5-480.webp 480w, assets/images/closeup-4x5-960.webp 960w"
-               sizes="(min-width: 1024px) 460px, 100vw" width="960" height="1200"
-               loading="lazy" decoding="async"
-               alt="Black-and-white close-up of Asma Makabul Mulla looking into the camera with a soft smile">
+          <a class="gallery__link" href="assets/images/gallery/full/about-portrait.webp" data-full-w="1080" data-full-h="1350" data-caption="Black and white portrait">
+            <img src="assets/images/closeup-4x5-960.webp"
+                 srcset="assets/images/closeup-4x5-480.webp 480w, assets/images/closeup-4x5-960.webp 960w"
+                 sizes="(min-width: 1024px) 460px, 100vw" width="960" height="1200"
+                 loading="lazy" decoding="async"
+                 alt="Black-and-white close-up of Asma Makabul Mulla looking into the camera with a soft smile">
+          </a>
         </figure>
 
         <div class="about__text">
@@ -277,11 +278,13 @@
         <div class="glance">
           <figure class="glance__media">
             <!-- PHOTO SLOT: full-length-2x3 (960×1440) -->
-            <img src="assets/images/full-length-2x3-960.webp"
-                 srcset="assets/images/full-length-2x3-480.webp 480w, assets/images/full-length-2x3-960.webp 960w"
-                 sizes="(min-width: 1024px) 380px, 100vw" width="960" height="1440"
-                 loading="lazy" decoding="async"
-                 alt="Full-length photograph of Asma Makabul Mulla standing in a pink blouse and patterned lehenga with a dupatta">
+            <a class="gallery__link" href="assets/images/gallery/full/lehenga.webp" data-full-w="1080" data-full-h="1350" data-caption="Lehenga">
+              <img src="assets/images/full-length-2x3-960.webp"
+                   srcset="assets/images/full-length-2x3-480.webp 480w, assets/images/full-length-2x3-960.webp 960w"
+                   sizes="(min-width: 1024px) 380px, 100vw" width="960" height="1440"
+                   loading="lazy" decoding="async"
+                   alt="Full-length photograph of Asma Makabul Mulla standing in a pink blouse and patterned lehenga with a dupatta">
+            </a>
           </figure>
 
           <div class="glance__body">
@@ -572,6 +575,148 @@
       </div>
     </section>
 
+    <!-- ============================ PROJECTS ============================ -->
+    <!-- Scenes from Asma's television work (videos in assets/videos/projects/, originals in source-photos/tv/Projects.zip). -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2 id="projects-title" class="section-title">Scenes From <em>My Screen Work</em></h2>
+          <p class="section-lead">Clips from the television serials I have been part of, from my first appearance on Sony Marathi to playing Devi Tuljabhavani on Star Pravah.</p>
+        </header>
+        <ul class="card-grid project-grid" role="list">
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="720" height="720"
+                       poster="assets/videos/projects/julta-julta-jultay-ki-episode-259.webp" aria-label="Julta Julta Jultay Ki: Episode 259, first TV appearance">
+                  <source src="assets/videos/projects/julta-julta-jultay-ki-episode-259.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">1:00</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Julta Julta Jultay Ki</h3>
+                <p class="card__native" lang="mr">जुळता जुळता जुळतंय की</p>
+                <p class="card__meta">Episode 259, first TV appearance <span aria-hidden="true">·</span> Sony Marathi</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="720" height="406"
+                       poster="assets/videos/projects/premacha-game-same-to-same-scene.webp" aria-label="Premacha Game Same To Same: Scene">
+                  <source src="assets/videos/projects/premacha-game-same-to-same-scene.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">1:00</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Premacha Game Same To Same</h3>
+                <p class="card__native" lang="mr">प्रेमाचा गेम सेम टू सेम</p>
+                <p class="card__meta">Scene <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="1280" height="720"
+                       poster="assets/videos/projects/premacha-game-same-to-same-maha-ravivar-39.webp" aria-label="Premacha Game Same To Same: Maha Ravivar, episode 39">
+                  <source src="assets/videos/projects/premacha-game-same-to-same-maha-ravivar-39.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">1:13</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Premacha Game Same To Same</h3>
+                <p class="card__native" lang="mr">प्रेमाचा गेम सेम टू सेम</p>
+                <p class="card__meta">Maha Ravivar, episode 39 <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="720" height="406"
+                       poster="assets/videos/projects/dakkhancha-raja-jyotiba-1.webp" aria-label="Dakkhancha Raja Jyotiba: As Devi Tuljabhavani, scene 1">
+                  <source src="assets/videos/projects/dakkhancha-raja-jyotiba-1.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">1:00</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Dakkhancha Raja Jyotiba</h3>
+                <p class="card__native" lang="mr">दख्खनचा राजा जोतिबा</p>
+                <p class="card__meta">As Devi Tuljabhavani, scene 1 <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="720" height="720"
+                       poster="assets/videos/projects/dakkhancha-raja-jyotiba-2.webp" aria-label="Dakkhancha Raja Jyotiba: As Devi Tuljabhavani, scene 2">
+                  <source src="assets/videos/projects/dakkhancha-raja-jyotiba-2.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">0:27</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Dakkhancha Raja Jyotiba</h3>
+                <p class="card__native" lang="mr">दख्खनचा राजा जोतिबा</p>
+                <p class="card__meta">As Devi Tuljabhavani, scene 2 <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="720" height="720"
+                       poster="assets/videos/projects/dakkhancha-raja-jyotiba-3.webp" aria-label="Dakkhancha Raja Jyotiba: As Devi Tuljabhavani, scene 3">
+                  <source src="assets/videos/projects/dakkhancha-raja-jyotiba-3.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">0:30</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Dakkhancha Raja Jyotiba</h3>
+                <p class="card__native" lang="mr">दख्खनचा राजा जोतिबा</p>
+                <p class="card__meta">As Devi Tuljabhavani, scene 3 <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="640" height="640"
+                       poster="assets/videos/projects/dakkhancha-raja-jyotiba-4.webp" aria-label="Dakkhancha Raja Jyotiba: As Devi Tuljabhavani, scene 4">
+                  <source src="assets/videos/projects/dakkhancha-raja-jyotiba-4.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">1:00</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Dakkhancha Raja Jyotiba</h3>
+                <p class="card__native" lang="mr">दख्खनचा राजा जोतिबा</p>
+                <p class="card__meta">As Devi Tuljabhavani, scene 4 <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card project-card">
+              <div class="project-card__media">
+                <video class="project-card__video" controls playsinline preload="none" width="720" height="406"
+                       poster="assets/videos/projects/dakkhancha-raja-jyotiba-5.webp" aria-label="Dakkhancha Raja Jyotiba: As Devi Tuljabhavani, scene 5">
+                  <source src="assets/videos/projects/dakkhancha-raja-jyotiba-5.mp4" type="video/mp4">
+                </video>
+                <span class="project-card__duration" aria-hidden="true">0:34</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">Dakkhancha Raja Jyotiba</h3>
+                <p class="card__native" lang="mr">दख्खनचा राजा जोतिबा</p>
+                <p class="card__meta">As Devi Tuljabhavani, scene 5 <span aria-hidden="true">·</span> Star Pravah</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============================ 4. FILMS ============================ -->
     <section id="films" class="section" aria-labelledby="films-title">
       <div class="container films">
@@ -585,12 +730,14 @@
           <li>
             <article class="card">
               <!-- PHOTO SLOT: film-bardovi-2x3. Current: Asma at the Bardovi premiere beside the film poster (Instagram C-H7oXYuttO, photo 7). -->
-              <img class="card__media ratio-2x3"
-                   src="assets/images/film-bardovi-2x3-800.webp"
-                   srcset="assets/images/film-bardovi-2x3-400.webp 400w, assets/images/film-bardovi-2x3-800.webp 800w"
-                   sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                   width="400" height="600"
-                   loading="lazy" decoding="async" alt="Asma Makabul Mulla at the Bardovi premiere, standing beside the film poster in a white and black sari">
+              <a class="gallery__link" href="assets/images/gallery/full/bardovi-premiere.webp" data-full-w="1281" data-full-h="1600" data-caption="Bardovi premiere">
+                <img class="card__media ratio-2x3"
+                     src="assets/images/film-bardovi-2x3-800.webp"
+                     srcset="assets/images/film-bardovi-2x3-400.webp 400w, assets/images/film-bardovi-2x3-800.webp 800w"
+                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                     width="400" height="600"
+                     loading="lazy" decoding="async" alt="Asma Makabul Mulla at the Bardovi premiere, standing beside the film poster in a white and black sari">
+              </a>
               <div class="card__body">
                 <p class="card__tag">Latest release</p>
                 <h3 class="card__title">Bardovi</h3>
@@ -601,12 +748,14 @@
           <li>
             <article class="card">
               <!-- PHOTO SLOT: film-shivayan-2x3. Current: character poster from Instagram CKoO_I_gcjn (930×1162, fitted into 2:3). -->
-              <img class="card__media ratio-2x3"
-                   src="assets/images/film-shivayan-2x3-800.webp"
-                   srcset="assets/images/film-shivayan-2x3-400.webp 400w, assets/images/film-shivayan-2x3-800.webp 800w"
-                   sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                   width="400" height="600"
-                   loading="lazy" decoding="async" alt="Shivayan poster: Asma Makabul Mulla as Zeenat">
+              <a class="gallery__link" href="assets/images/gallery/full/shivayan-zeenat.webp" data-full-w="930" data-full-h="1162" data-caption="Shivayan poster, as Zeenat">
+                <img class="card__media ratio-2x3"
+                     src="assets/images/film-shivayan-2x3-800.webp"
+                     srcset="assets/images/film-shivayan-2x3-400.webp 400w, assets/images/film-shivayan-2x3-800.webp 800w"
+                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                     width="400" height="600"
+                     loading="lazy" decoding="async" alt="Shivayan poster: Asma Makabul Mulla as Zeenat">
+              </a>
               <div class="card__body">
                 <p class="card__tag">Film credit</p>
                 <h3 class="card__title">Shivayan</h3>
@@ -631,10 +780,12 @@
           <li>
             <article class="card">
               <!-- PHOTO SLOT: tv-dakkhancha-raja-jyotiba-16x9. Current: still of Asma from the show (Instagram CMRNgthAs93) -->
-              <img class="card__media ratio-16x9"
-                   src="assets/images/tv-dakkhancha-raja-jyotiba-16x9-640.webp"
-                   width="640" height="360"
-                   loading="lazy" decoding="async" alt="Asma Makabul Mulla in Dakkhancha Raja Jyotiba, with a yellow tilak and gold jewellery before a Shiva lingam">
+              <a class="gallery__link" href="assets/images/gallery/full/tv-dakkhancha.webp" data-full-w="640" data-full-h="640" data-caption="Dakkhancha Raja Jyotiba, as Devi Tuljabhavani">
+                <img class="card__media ratio-16x9"
+                     src="assets/images/tv-dakkhancha-raja-jyotiba-16x9-640.webp"
+                     width="640" height="360"
+                     loading="lazy" decoding="async" alt="Asma Makabul Mulla in Dakkhancha Raja Jyotiba, with a yellow tilak and gold jewellery before a Shiva lingam">
+              </a>
               <div class="card__body">
                 <h3 class="card__title">Dakkhancha Raja Jyotiba</h3>
                 <p class="card__native" lang="mr">दख्खनचा राजा जोतिबा</p>
@@ -645,11 +796,13 @@
           <li>
             <article class="card">
               <!-- PHOTO SLOT: tv-premacha-game-16x9. Current: show key art (Star Pravah / JioHotstar) -->
-              <img class="card__media ratio-16x9"
-                   src="assets/images/tv-premacha-game-16x9-1280.webp"
-                   srcset="assets/images/tv-premacha-game-16x9-640.webp 640w, assets/images/tv-premacha-game-16x9-1280.webp 1280w"
-                   sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" width="1280" height="720"
-                   loading="lazy" decoding="async" alt="Premacha Game Same To Same show artwork">
+              <a class="gallery__link" href="assets/images/gallery/full/tv-premacha.webp" data-full-w="1600" data-full-h="900" data-caption="Premacha Game Same To Same, show artwork">
+                <img class="card__media ratio-16x9"
+                     src="assets/images/tv-premacha-game-16x9-1280.webp"
+                     srcset="assets/images/tv-premacha-game-16x9-640.webp 640w, assets/images/tv-premacha-game-16x9-1280.webp 1280w"
+                     sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" width="1280" height="720"
+                     loading="lazy" decoding="async" alt="Premacha Game Same To Same show artwork">
+              </a>
               <div class="card__body">
                 <h3 class="card__title">Premacha Game Same To Same</h3>
                 <p class="card__native" lang="mr">प्रेमाचा गेम सेम टू सेम</p>
@@ -660,10 +813,12 @@
           <li>
             <article class="card">
               <!-- PHOTO SLOT: tv-julta-julta-jultay-ki-16x9. Current: frame of Asma from her episode clip (Instagram BypPOqUATEL, 0:23), 640 px only -->
-              <img class="card__media ratio-16x9"
-                   src="assets/images/tv-julta-julta-jultay-ki-16x9-640.webp"
-                   width="640" height="360"
-                   loading="lazy" decoding="async" alt="Asma Makabul Mulla smiling in a scene from Julta Julta Jultay Ki">
+              <a class="gallery__link" href="assets/images/gallery/full/tv-julta.webp" data-full-w="720" data-full-h="720" data-caption="Julta Julta Jultay Ki, episode 259">
+                <img class="card__media ratio-16x9"
+                     src="assets/images/tv-julta-julta-jultay-ki-16x9-640.webp"
+                     width="640" height="360"
+                     loading="lazy" decoding="async" alt="Asma Makabul Mulla smiling in a scene from Julta Julta Jultay Ki">
+              </a>
               <div class="card__body">
                 <h3 class="card__title">Julta Julta Jultay Ki</h3>
                 <p class="card__native" lang="mr">जुळता जुळता जुळतंय की</p>

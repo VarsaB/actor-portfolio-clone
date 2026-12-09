@@ -176,10 +176,11 @@
     });
   }
 
-  /* ---- Gallery viewer: click a photo to see it full size, full screen ---- */
+  /* ---- Photo viewer: click any photo on the page to see it full size, full screen.
+     Arrows move through every photo on the page in order. ---- */
   const lightbox = document.getElementById('lightbox');
-  if (gallery && lightbox && typeof lightbox.showModal === 'function') {
-    const links = [...gallery.querySelectorAll('.gallery__link')];
+  if (lightbox && typeof lightbox.showModal === 'function') {
+    const links = [...document.querySelectorAll('main .gallery__link')];
     const big = lightbox.querySelector('[data-lightbox-img]');
     const caption = lightbox.querySelector('[data-lightbox-caption]');
     const counter = lightbox.querySelector('[data-lightbox-count]');
@@ -193,12 +194,14 @@
       big.height = Number(link.dataset.fullH) || thumb.height;
       big.src = link.href;
       big.alt = thumb.alt;
-      caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
+      const fig = link.closest('figure');
+      const figcap = fig && fig.querySelector('figcaption');
+      caption.textContent = link.dataset.caption || (figcap ? figcap.textContent : thumb.alt);
       counter.textContent = (index + 1) + ' / ' + links.length;
       preload(index + 1); preload(index - 1);
     };
-    gallery.addEventListener('click', e => {
-      const link = e.target.closest('.gallery__link');
+    document.addEventListener('click', e => {
+      const link = e.target.closest('main .gallery__link');
       if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       opener = link;
@@ -258,6 +261,16 @@
   fitTitles();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
   window.addEventListener('resize', queueFit);
+
+  /* ---- Projects: one clip plays at a time ---- */
+  const clips = [...document.querySelectorAll('.project-card__video')];
+  clips.forEach(v => {
+    v.addEventListener('play', () => {
+      clips.forEach(o => { if (o !== v && !o.paused) o.pause(); });
+      v.closest('.project-card').classList.add('is-playing');
+    });
+    v.addEventListener('pause', () => v.closest('.project-card').classList.remove('is-playing'));
+  });
 
   /* ---- Footer year ---- */
   const year = String(new Date().getFullYear());

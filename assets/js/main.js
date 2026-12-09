@@ -123,41 +123,70 @@
     updateMore();
   }
 
-  /* ---- Zumba reels: play Instagram's embed in a dialog over the page ---- */
+  /* ---- Zumba reels: full-screen player. Instagram's embed is cropped to the video only:
+     its header (54px) is shifted out of view at the top and the footer is cut off below. ---- */
   const reelModal = document.getElementById('reel-modal');
   if (reelGrid && reelModal && typeof reelModal.showModal === 'function') {
     const frame = reelModal.querySelector('[data-reel-frame]');
     const heading = reelModal.querySelector('[data-reel-modal-title]');
-    let opener = null;
+    const EMBED_HEADER = 54;
+    let opener = null, ratio = 1.25, wentFullscreen = false;
+
+    const sizeStage = () => {
+      if (!reelModal.open) return;
+      const cs = getComputedStyle(reelModal);
+      const availW = reelModal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const availH = reelModal.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const w = Math.floor(Math.min(availW, availH / ratio));
+      const h = Math.floor(w * ratio);
+      frame.style.width = w + 'px';
+      frame.style.height = h + 'px';
+      const iframe = frame.querySelector('iframe');
+      if (iframe) iframe.style.height = (h + EMBED_HEADER + 400) + 'px';
+    };
 
     reelGrid.addEventListener('click', e => {
       const card = e.target.closest('[data-reel]');
       if (!card || e.ctrlKey || e.metaKey || e.shiftKey) return; // let modified clicks open Instagram
       e.preventDefault();
       opener = card;
+      ratio = parseFloat(card.dataset.ratio) || 1.25;
       const code = card.dataset.reel;
       heading.textContent = card.dataset.title || 'Zumba reel';
       const iframe = document.createElement('iframe');
-      iframe.src = `https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/`;
-      iframe.title = `Instagram reel: ${card.dataset.title || code}`;
-      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write';
+      iframe.src = 'https://www.instagram.com/reel/' + encodeURIComponent(code) + '/embed/';
+      iframe.title = 'Instagram reel: ' + (card.dataset.title || code);
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
+      iframe.scrolling = 'no';
       frame.replaceChildren(iframe);
       root.classList.add('modal-open');
       reelModal.showModal();
+      sizeStage();
+      // Go truly full screen where the browser allows it (not on iPhone, where the dialog already fills the screen)
+      wentFullscreen = false;
+      if (reelModal.requestFullscreen && !document.fullscreenElement) {
+        reelModal.requestFullscreen().then(() => { wentFullscreen = true; }).catch(() => {});
+      }
+    });
+
+    window.addEventListener('resize', sizeStage);
+    document.addEventListener('fullscreenchange', () => {
+      sizeStage();
+      // Leaving full screen (Esc) closes the player too
+      if (!document.fullscreenElement && wentFullscreen && reelModal.open) reelModal.close();
     });
 
     reelModal.addEventListener('close', () => {
       frame.replaceChildren(); // stops playback
       root.classList.remove('modal-open');
+      if (document.fullscreenElement === reelModal) document.exitFullscreen().catch(() => {});
+      wentFullscreen = false;
       if (opener) opener.focus({ preventScroll: true });
     });
     reelModal.querySelector('[data-reel-close]').addEventListener('click', () => reelModal.close());
-    // Click on the backdrop (outside the dialog box) closes it
-    reelModal.addEventListener('click', e => {
-      const r = reelModal.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) reelModal.close();
-    });
+    // A click on the black area around the video closes the player
+    reelModal.addEventListener('click', e => { if (e.target === reelModal) reelModal.close(); });
   }
 
   /* ---- Gallery: first 12 photos on tablet and up, then "Show all photos" ---- */

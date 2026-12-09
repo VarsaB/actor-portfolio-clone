@@ -46,7 +46,8 @@ Only use film and TV images you have the right to publish.
 
 The Gallery (under At a Glance) holds every photo from every Instagram link supplied, plus every photo that was
 ever on the page, including ones later swapped out of a card or cover. **Never remove a photo:** when a card or
-cover photo changes, add the old one to the gallery. The 25 newer gallery images are in `assets/images/gallery/`
+cover photo changes, add the old one to the gallery (unless it was taken out on request: Bardovi premiere photos 3, 4, 6, 7,
+both Shivayan posters and the two striped-shirt photos were removed on request). The newer gallery images are in `assets/images/gallery/`
 (4:5, 480 and, where the source is large enough, 960 px). On tablet and desktop the first 12 show, then
 "Show all photos"; on phones the row scrolls sideways through all of them.
 

@@ -468,10 +468,10 @@ main:focus { outline: none; }
   background: var(--color-accent);
   color: var(--color-on-accent);
   box-shadow: var(--shadow-2);
-  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast);
+  transition: background-color var(--dur-fast);
 }
-.video__icon svg { width: 1.1rem; height: 1.1rem; margin-left: 0.2rem; }
-.video__play:hover .video__icon { transform: scale(1.06); background: var(--color-accent-hover); }
+.video__icon svg { width: 1.125rem; height: 1.125rem; margin-left: 0.125rem; }
+.video__play:hover .video__icon { background: var(--color-accent-hover); }
 .video__play:disabled { cursor: default; }
 .video__play:disabled .video__icon { display: none; }
 .video iframe {
@@ -586,10 +586,10 @@ main:focus { outline: none; }
   background: var(--color-accent);
   color: var(--color-on-accent);
   box-shadow: var(--shadow-2);
-  transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast);
+  transition: background-color var(--dur-fast);
 }
 .reel-card__play svg { width: 0.8rem; height: 0.8rem; margin-left: 0.15rem; }
-.reel-card:hover .reel-card__play { transform: scale(1.08); background: var(--color-accent-hover); }
+.reel-card:hover .reel-card__play { background: var(--color-accent-hover); }
 .reel-card__body {
   display: flex;
   flex-direction: column;
@@ -673,7 +673,7 @@ html.modal-open { overflow: hidden; }
 }
 .reel-modal__close:hover,
 .reel-modal__close:focus-visible { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
-.reel-modal__close svg { width: 22px; height: 22px; }
+.reel-modal__close svg { width: 20px; height: 20px; }
 .reel-modal__frame {
   position: relative;
   overflow: hidden;
@@ -760,15 +760,13 @@ html.modal-open { overflow: hidden; }
   flex-direction: column;
   align-items: flex-start;
   padding: var(--space-6) var(--space-5) var(--space-5);
-  background:
-    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 60%),
-    var(--color-surface-raised);
+  background: var(--color-surface-raised);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base), box-shadow var(--dur-base);
 }
-/* Gold hairline along the top that widens on hover */
+/* Short gold hairline along the top */
 .contact-item::before {
   content: "";
   position: absolute;
@@ -776,7 +774,6 @@ html.modal-open { overflow: hidden; }
   width: 3rem;
   height: 2px;
   background: linear-gradient(90deg, var(--color-accent), transparent);
-  transition: width var(--dur-slow) var(--ease-out);
 }
 .contact-item:hover,
 .contact-item:focus-within {
@@ -784,8 +781,6 @@ html.modal-open { overflow: hidden; }
   border-color: var(--color-border);
   box-shadow: var(--shadow-3);
 }
-.contact-item:hover::before,
-.contact-item:focus-within::before { width: 100%; }
 
 .contact-item__icon {
   display: grid;
@@ -797,28 +792,14 @@ html.modal-open { overflow: hidden; }
   border-radius: var(--radius-pill);
   color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-  transition: background var(--dur-base), color var(--dur-base), border-color var(--dur-base), transform var(--dur-base) var(--ease-out);
+  transition: background var(--dur-base), color var(--dur-base), border-color var(--dur-base);
 }
-.contact-item__icon svg { width: 1.4rem; height: 1.4rem; }
+.contact-item__icon svg { width: 1.25rem; height: 1.25rem; }
 .contact-item:hover .contact-item__icon,
 .contact-item:focus-within .contact-item__icon {
   color: var(--color-on-accent);
   background: var(--color-accent);
   border-color: var(--color-accent);
-  transform: scale(1.06);
-}
-/* Brand colours on hover for the social cards */
-.contact-item--instagram:hover .contact-item__icon,
-.contact-item--instagram:focus-within .contact-item__icon {
-  color: #fff;
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-  border-color: transparent;
-}
-.contact-item--youtube:hover .contact-item__icon,
-.contact-item--youtube:focus-within .contact-item__icon {
-  color: #fff;
-  background: #e62117;
-  border-color: transparent;
 }
 
 .contact-item__label {
@@ -894,9 +875,9 @@ html.modal-open { overflow: hidden; }
   cursor: zoom-in;
 }
 .card > .gallery__link { border-radius: 0; }
-.gallery__link img { transition: transform var(--dur-slow) var(--ease-out); }
+.gallery__link img { transition: filter var(--dur-base) var(--ease-out); }
 .gallery__link:hover img,
-.gallery__link:focus-visible img { transform: scale(1.03); }
+.gallery__link:focus-visible img { filter: brightness(1.08); }
 
 .lightbox {
   width: 100vw;
@@ -955,7 +936,7 @@ html.modal-open { overflow: hidden; }
 }
 .lightbox__btn:hover,
 .lightbox__btn:focus-visible { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
-.lightbox__btn svg { width: 1.4rem; height: 1.4rem; }
+.lightbox__btn svg { width: 1.25rem; height: 1.25rem; }
 .lightbox__close { top: 1rem; right: 1rem; }
 .lightbox__prev,
 .lightbox__next { top: 50%; transform: translateY(-50%); }

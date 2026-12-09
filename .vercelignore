@@ -1,3 +1,6 @@
 # Originals and working files: not needed on the live site
 source-photos
 README.md
+.vercel
+.env*
+.gitignore

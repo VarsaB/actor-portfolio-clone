@@ -67,7 +67,9 @@ Shivayan card: character poster "Aasma as Zeenat" from Instagram post CKoO_I_gcj
 (`source-photos/posters/shivayan-poster-CKoO_I_gcjn.jpg`, 930×1162), fitted whole into the 2:3 frame
 over a blurred copy, 400 and 800 px. The earlier poster is kept as `shivayan-poster.png`.
 
-Bardovi card: film still (`source-photos/posters/bardovi-still.png`, 663×632), cropped to 2:3, 400 px only.
+Bardovi card: Asma at the Bardovi premiere beside the film poster, photo 7 of Instagram post C-H7oXYuttO
+(`source-photos/posters/bardovi-premiere-C-H7oXYuttO-7.jpg`, 1440×1799), cropped to 2:3, 400 and 800 px.
+The earlier film still is kept as `bardovi-still.png`.
 
 TV cards: Dakkhancha Raja Jyotiba uses a still of Asma from the show, taken from her Instagram clip CMRNgthAs93
 (`source-photos/tv/dakkhancha-still-CMRNgthAs93.jpg`, 640×640, cropped to 16:9, 640 px only). Julta Julta Jultay Ki uses a frame of Asma (0:23) from her episode clip, Instagram BypPOqUATEL

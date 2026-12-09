@@ -411,12 +411,13 @@
         <ul class="card-grid card-grid--films" role="list">
           <li>
             <article class="card">
-              <!-- PHOTO SLOT: film-bardovi-2x3. Current: film still (663×632 source, cropped to 2:3).
-                   [ADD] With a larger still or poster, export 400 and 800 px versions and restore the srcset. -->
+              <!-- PHOTO SLOT: film-bardovi-2x3. Current: Asma at the Bardovi premiere beside the film poster (Instagram C-H7oXYuttO, photo 7). -->
               <img class="card__media ratio-2x3"
-                   src="assets/images/film-bardovi-2x3-400.webp"
+                   src="assets/images/film-bardovi-2x3-800.webp"
+                   srcset="assets/images/film-bardovi-2x3-400.webp 400w, assets/images/film-bardovi-2x3-800.webp 800w"
+                   sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                    width="400" height="600"
-                   loading="lazy" decoding="async" alt="Asma Makabul Mulla in Bardovi, in a saffron sari holding a ball of fire">
+                   loading="lazy" decoding="async" alt="Asma Makabul Mulla at the Bardovi premiere, standing beside the film poster in a white and black sari">
               <div class="card__body">
                 <p class="card__tag">Latest release</p>
                 <h3 class="card__title">Bardovi</h3>
